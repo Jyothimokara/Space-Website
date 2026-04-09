@@ -1,0 +1,316 @@
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* BODY */
+body{
+  background:black;
+  color:white;
+  overflow-x:hidden;
+  font-family:'Inter', sans-serif;
+}
+
+/* CANVAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+/* ================= STEP 1 ================= */
+#step1Text{
+  position: fixed;
+
+  left: 20%;
+  top: 38%;
+  transform: translateY(-50%);
+
+  max-width: 460px;
+  width: 90%;
+
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+
+  z-index: 10;
+
+  opacity:0;
+  transition: all 0.8s ease;
+}
+
+#step1Text.show{
+  opacity:1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.tag{
+  font-size:11px;
+  letter-spacing:2.5px;
+  opacity:0.5;
+}
+
+#step1Text h1{
+  font-family:'Orbitron';
+  font-size: clamp(38px, 4.5vw, 60px);
+  font-weight:600;
+  letter-spacing:1.2px;
+}
+
+#step1Text p{
+  font-size: 15px;
+  line-height: 1.7; /* 🔥 थोड़ा increase */
+
+  color: rgba(255,255,255,0.65);
+
+  max-width: 420px;
+
+  white-space: normal; /* 🔥 IMPORTANT */
+}
+/* ================= STEP 2 ================= */
+
+#step2UI{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:20;
+}
+
+/* 🔥 TOP LABEL */
+#centerHeading{
+  position: fixed;
+  top: 8%; /* 🔥 more top */
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family:'Orbitron';
+  font-size:11px; /* smaller */
+  letter-spacing:4px;
+  text-transform:uppercase;
+
+  color: rgba(255,255,255,0.4);
+
+  z-index:50;
+}
+
+/* 🔥 MAIN BLOCK */
+#planetInfo{
+  position:absolute;
+
+  top:14%; /* 🔥 pushed UP */
+
+  left:50%;
+  transform:translateX(-50%);
+
+  text-align:center;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:10px;
+
+  z-index:30;
+}
+
+/* 🔥 PLANET NAME */
+#planetTitle{
+  font-family:'Orbitron';
+
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight:600;
+
+  letter-spacing:1.2px;
+
+  color: rgba(255,255,255,0.95);
+}
+
+/* 🔥 DESCRIPTION (SINGLE LINE CLEAN) */
+#planetDesc{
+  font-size:13px; /* 🔥 smaller */
+  line-height:1.4;
+
+  color: rgba(255,255,255,0.6);
+
+  max-width: 520px; /* 🔥 wider */
+
+  white-space: nowrap;     /* 🔥 FORCE SINGLE LINE */
+  overflow: hidden;        /* 🔥 prevent overflow */
+  text-overflow: ellipsis; /* 🔥 "..." if too long */
+
+  margin-top:2px;
+}
+/* ================= STEP 3 ================= */
+#step3Text{
+  position:fixed;
+  top:8%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+
+  z-index:40;
+
+  opacity:0;
+  transition:opacity 0.5s ease;
+}
+
+#step3Text.show{
+  opacity:1;
+}
+
+#step3Text h1{
+  font-family:'Orbitron';
+  font-size:48px;
+}
+
+#step3Text p{
+  margin-top:10px;
+  opacity:0.7;
+}
+
+/* SCROLL HEIGHT */
+body::after{
+  content:"";
+  display:block;
+  height:300vh;
+}
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+  scroll-snap-type: y mandatory;
+}
+
+section{
+  height:100vh;
+  scroll-snap-align: start;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+/* 🔥 TABLET */
+@media (max-width: 1024px){
+
+  #step1Text{
+    left: 10%;
+    top: 42%;
+    max-width: 420px;
+  }
+
+  #step1Text h1{
+    font-size: clamp(32px, 5vw, 48px);
+  }
+
+  #step1Text p{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  #planetTitle{
+    font-size: clamp(28px, 4vw, 40px);
+  }
+
+  #planetDesc{
+    font-size:12px;
+    max-width:420px;
+  }
+
+  #step3Text h1{
+    font-size:38px;
+  }
+
+}
+
+
+/* 🔥 MOBILE */
+@media (max-width: 768px){
+
+  /* STEP 1 CENTER */
+  #step1Text{
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align:center;
+    align-items:center;
+  }
+
+  .tag{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  #step1Text h1{
+    font-size: clamp(28px, 7vw, 40px);
+  }
+
+  #step1Text p{
+    font-size:13px;
+    max-width: 300px;
+    line-height:1.6;
+  }
+
+  /* STEP 2 */
+  #centerHeading{
+    top:6%;
+    font-size:10px;
+    letter-spacing:3px;
+  }
+
+  #planetInfo{
+    top:16%;
+    gap:8px;
+  }
+
+  #planetTitle{
+    font-size: clamp(24px, 6vw, 34px);
+  }
+
+  #planetDesc{
+    font-size:11px;
+    max-width: 300px;
+  }
+
+  /* STEP 3 */
+  #step3Text h1{
+    font-size:30px;
+  }
+
+  #step3Text p{
+    font-size:13px;
+  }
+
+}
+
+
+/* 🔥 SMALL MOBILE */
+@media (max-width: 480px){
+
+  #step1Text p{
+    font-size:12px;
+    max-width:260px;
+  }
+
+  #planetDesc{
+    font-size:10px;
+    max-width:260px;
+  }
+
+  #planetTitle{
+    font-size:22px;
+  }
+
+  #step3Text h1{
+    font-size:26px;
+  }
+
+}
